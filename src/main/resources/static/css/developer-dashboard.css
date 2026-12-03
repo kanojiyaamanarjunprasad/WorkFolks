@@ -1,0 +1,1012 @@
+
+/* =========================================================
+   DEVELOPER DASHBOARD
+   Approved reference design
+   Main layout colour: Dark Slate Blue (#29435C)
+   ========================================================= */
+
+.developer-page {
+    background: #29435c !important;
+    color: #101d43;
+}
+
+/* ================= SIDEBAR ================= */
+
+.dev-sidebar {
+    background: linear-gradient(165deg, #102846 0%, #071d39 100%);
+    padding: 24px 15px 20px;
+}
+
+.dev-sidebar .brand {
+    padding: 0 10px 32px;
+}
+
+.dev-sidebar .brand-mark {
+    background: #000;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.dev-sidebar .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.dev-nav {
+    gap: 7px;
+}
+
+.dev-nav .nav-link {
+    min-height: 48px;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.dev-nav .nav-link.active {
+    background: linear-gradient(100deg, #0876f9, #0753df);
+    box-shadow: 0 5px 14px #0346b966;
+}
+
+.dev-nav .nav-link:hover {
+    background: #173c69;
+}
+
+.nav-ico {
+    width: 24px;
+    text-align: center;
+    font-size: 20px;
+    color: #e5f0ff;
+}
+
+.dev-sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #38506e;
+    padding-top: 18px;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+
+.dev-main {
+    background: #29435c !important;
+}
+
+.developer-dashboard {
+    background: transparent !important;
+}
+
+/* Main dashboard heading text */
+
+.dev-heading h1 {
+    color: #ffffff;
+}
+
+.dev-heading p {
+    color: #d5e2ef;
+}
+
+
+/* ================= TOPBAR ================= */
+
+.dev-topbar {
+    height: 70px;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px #1e4b8510;
+}
+
+.dev-topbar .topbar-title {
+    font-size: 21px;
+    color: #101b48;
+    font-weight: 800;
+}
+
+.dev-topbar .icon-button {
+    color: #15458d;
+}
+
+.dev-notification {
+    font-size: 24px;
+    color: #164c9a;
+    position: relative;
+}
+
+.dev-notification i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff4e57;
+    right: -2px;
+    top: 1px;
+    border: 2px solid white;
+}
+
+.profile-chevron {
+    font-size: 18px;
+    color: #142b57;
+    margin-left: 4px;
+}
+
+
+/* ================= DASHBOARD CONTAINER ================= */
+
+.developer-dashboard {
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 22px 20px 35px;
+}
+
+
+/* ================= DASHBOARD HEADING ================= */
+
+.dev-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 0 22px;
+}
+
+.dev-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dev-code-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0864ec;
+    background: #dceeff;
+    border-radius: 13px;
+}
+
+.dev-code-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.dev-heading h1 {
+    font-size: 27px;
+    line-height: 1.15;
+    margin: 0;
+    font-weight: 800;
+}
+
+.dev-heading p {
+    font-size: 15px;
+    margin: 5px 0 0;
+}
+
+
+/* ================= DATE AND TIME ================= */
+
+.dev-date-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border: 1px solid #dce7fa;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 10px #315d9b10;
+    color: #111d40;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dev-date-chip i {
+    height: 24px;
+    border-left: 1px solid #dce5f4;
+    margin: 0 4px;
+}
+
+.dev-date-chip span:nth-of-type(odd) {
+    font-size: 19px;
+    color: #1855aa;
+}
+
+
+/* ================= SUMMARY CARDS ================= */
+
+.dev-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.dev-summary-card {
+    position: relative;
+    min-height: 91px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px #254d851c;
+}
+
+.dev-summary-card p {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 7px;
+    color: #111a35;
+}
+
+.dev-summary-card h2 {
+    font-size: 23px;
+    margin: 0;
+    color: #101832;
+    font-weight: 800;
+}
+
+.dev-summary-icon {
+    font-size: 36px;
+    font-weight: 800;
+    min-width: 42px;
+}
+
+.dev-summary-icon svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.role-card {
+    background: linear-gradient(110deg, #d7ecff, #c6e2ff);
+    border-left: 5px solid #16a5f5;
+}
+
+.role-card .dev-summary-icon {
+    color: #0799ec;
+}
+
+.salary-card {
+    background: linear-gradient(110deg, #dcfce9, #c6f7da);
+    border-left: 5px solid #36d17a;
+}
+
+.salary-card .dev-summary-icon {
+    color: #20c66a;
+}
+
+.joined-card {
+    background: linear-gradient(110deg, #f0e6ff, #e3d8ff);
+    border-left: 5px solid #9864f5;
+}
+
+.joined-card .dev-summary-icon {
+    color: #8856ed;
+}
+
+.employment-card {
+    background: linear-gradient(110deg, #dceeff, #c9e3ff);
+    border-left: 5px solid #4ca9fa;
+}
+
+.employment-card .dev-summary-icon {
+    color: #2799eb;
+}
+
+.summary-watermark {
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    font-size: 44px;
+    color: #ffffff80;
+    font-weight: 800;
+}
+
+
+/* ================= PROFILE AND QUICK ACTIONS ================= */
+
+.dev-profile-actions-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(260px, .9fr);
+    gap: 17px;
+    margin-bottom: 18px;
+}
+
+
+/* ================= COMMON PANEL ================= */
+
+.dev-panel {
+    background: #fff;
+    border: 1px solid #e0e9f8;
+    border-radius: 18px;
+    box-shadow: 0 4px 10px #244d851b;
+    padding: 20px;
+    min-width: 0;
+}
+
+
+/* ================= PROFILE PANEL ================= */
+
+.dev-profile-panel {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 225px;
+}
+
+.dev-photo-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    flex: 0 0 180px;
+}
+
+.dev-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 2px 9px #1d477b40;
+    background: linear-gradient(135deg, #dceeff, #b8d7f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #15539b;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.dev-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-upload {
+    position: absolute;
+    right: 4px;
+    bottom: 7px;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0878f5;
+    border: 3px solid white;
+    color: white;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.dev-profile-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dev-name-line {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 15px;
+}
+
+.dev-name-line h2 {
+    font-size: 27px;
+    color: #111a40;
+    margin: 0;
+}
+
+.dev-role-badge {
+    background: #0789ed;
+    color: #fff;
+    border-radius: 18px;
+    padding: 6px 17px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* Profile details */
+
+.dev-profile-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.detail-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.detail-column + .detail-column {
+    border-left: 1px solid #d6e0f0;
+    padding-left: 22px;
+}
+
+.dev-detail {
+    display: grid;
+    grid-template-columns: 23px 105px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: #17213d;
+}
+
+.dev-detail b {
+    color: #1855a8;
+    font-size: 17px;
+}
+
+.dev-detail strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* ================= QUICK ACTIONS ================= */
+
+.dev-quick-panel h2,
+.dev-panel h2 {
+    font-size: 19px;
+    color: #111a40;
+    margin: 0 0 15px;
+}
+
+.dev-quick-panel h2 span,
+.dev-panel h2 span {
+    color: #1557b5;
+    margin-right: 8px;
+}
+
+.dev-quick-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dev-action {
+    border: 0;
+    border-radius: 9px;
+    background: #e2edff;
+    color: #111d3a;
+    min-height: 43px;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dev-action span {
+    margin-right: 12px;
+    color: #1559b8;
+    font-size: 18px;
+}
+
+.dev-action:hover {
+    background: #cfe1ff;
+    transform: translateY(-1px);
+}
+
+.dev-action.primary {
+    background: linear-gradient(100deg, #0878f8, #0754df);
+    color: #fff;
+}
+
+.dev-action.primary span {
+    color: #fff;
+}
+
+.dev-action-note {
+    font-size: 10px;
+    color: #8591a5;
+    margin: 3px 0 0;
+}
+
+
+/* ================= SALARY AND TEAM GRID ================= */
+
+.dev-middle-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 17px;
+    margin-bottom: 17px;
+}
+
+.dev-salary-panel,
+.dev-team-panel {
+    min-height: 180px;
+}
+
+
+/* ================= SALARY COMPARISON ================= */
+
+.salary-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-top: 5px;
+}
+
+.salary-row {
+    display: grid;
+    grid-template-columns: 125px minmax(50px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.salary-row label {
+    text-align: right;
+    color: #17213d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.salary-track {
+    height: 21px;
+    background: #eef3fa;
+    border-radius: 0 9px 9px 0;
+    overflow: hidden;
+}
+
+.salary-track span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 0 9px 9px 0;
+    background: #0869f4;
+    transition: width .5s ease;
+}
+
+.salary-track .team-bar {
+    background: #83bfff;
+}
+
+.salary-track .company-bar {
+    background: #bddbff;
+}
+
+.salary-row strong {
+    font-size: 13px;
+    color: #111b3d;
+    min-width: 76px;
+}
+
+
+/* ================= DEVELOPERS TABLE ================= */
+
+.dev-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dev-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.dev-table th {
+    background: #e0ebfb;
+    color: #111b3d;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+.dev-table th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.dev-table th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+.dev-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e0e8f4;
+    color: #17213d;
+}
+
+.dev-table .current-developer {
+    background: #cce4ff;
+    font-weight: 700;
+}
+
+
+/* ================= INFORMATION AND ACTIVITY ================= */
+
+.dev-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 17px;
+}
+
+.dev-info-panel,
+.dev-activity-panel {
+    min-height: 180px;
+}
+
+
+/* Information tiles */
+
+.info-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.info-tile {
+    min-height: 105px;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 4px;
+}
+
+.info-tile span {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.info-tile strong {
+    font-size: 12px;
+    color: #111a35;
+}
+
+.info-tile b {
+    font-size: 15px;
+    color: #111a35;
+}
+
+.experience-tile {
+    background: #f1eaff;
+}
+
+.experience-tile span {
+    color: #7860ee;
+}
+
+.team-tile {
+    background: #e2f1ff;
+}
+
+.team-tile span {
+    color: #3778ed;
+}
+
+.projects-tile {
+    background: #fff3df;
+}
+
+.projects-tile span {
+    color: #f5a04b;
+}
+
+.status-tile {
+    background: #e1faeb;
+}
+
+.status-tile span {
+    color: #19b956;
+}
+
+
+/* Recent activity */
+
+.activity-empty {
+    color: #7b879c;
+    font-size: 13px;
+    padding: 18px 4px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid #e2eaf5;
+    font-size: 13px;
+}
+
+.activity-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0878f4;
+    flex: none;
+}
+
+.activity-item time {
+    margin-left: auto;
+    color: #52627d;
+    font-size: 12px;
+}
+
+
+/* ================= DATA NOTE ================= */
+
+.dev-data-note {
+    font-size: 10px;
+    color: #8490a3;
+    margin: 3px 3px 0;
+}
+
+
+/* ================= TOAST MESSAGE ================= */
+
+.dev-toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #142b4d;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    box-shadow: 0 5px 20px #001b3c33;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: .2s;
+    z-index: 100;
+}
+
+.dev-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+
+/* ================= TABLET LAYOUT ================= */
+
+@media (max-width: 1200px) {
+
+    .dev-profile-actions-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dev-quick-panel {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        align-items: center;
+    }
+
+    .dev-quick-panel h2,
+    .dev-action-note {
+        grid-column: 1 / -1;
+    }
+
+    .dev-action {
+        margin: 0;
+    }
+
+    .dev-summary-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .dev-summary-card h2 {
+        font-size: 18px;
+    }
+
+    .dev-profile-details {
+        gap: 9px;
+    }
+
+    .dev-detail {
+        grid-template-columns: 20px 90px minmax(0, 1fr);
+        font-size: 12px;
+    }
+}
+
+
+/* ================= SMALL LAPTOP AND TABLET ================= */
+
+@media (max-width: 900px) {
+
+    .dev-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dev-middle-grid,
+    .dev-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dev-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dev-date-chip {
+        align-self: flex-start;
+    }
+
+    .dev-profile-panel {
+        align-items: flex-start;
+    }
+
+    .dev-photo-wrap {
+        flex-basis: 130px;
+        width: 130px;
+        height: 130px;
+    }
+
+    .dev-profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-column + .detail-column {
+        border-left: 0;
+        border-top: 1px solid #d6e0f0;
+        padding: 12px 0 0;
+    }
+
+    .dev-topbar .topbar-title {
+        font-size: 16px;
+    }
+}
+
+
+/* ================= MOBILE LAYOUT ================= */
+
+@media (max-width: 700px) {
+
+    .dev-sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s;
+    }
+
+    .dev-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .dev-main {
+        margin-left: 0;
+    }
+
+    .dev-topbar .menu-toggle {
+        display: block;
+    }
+
+    .dev-topbar {
+        padding: 0 14px;
+    }
+
+    .dev-topbar .topbar-title {
+        font-size: 13px;
+    }
+
+    .dev-topbar .topbar-right {
+        gap: 10px;
+    }
+
+    .dev-topbar .profile-chip span:not(.profile-chevron) {
+        display: none;
+    }
+
+    .developer-dashboard {
+        padding: 17px 12px 28px;
+    }
+
+    .dev-heading h1 {
+        font-size: 22px;
+    }
+
+    .dev-heading p {
+        font-size: 12px;
+    }
+
+    .dev-summary-grid {
+        gap: 10px;
+    }
+
+    .dev-summary-card {
+        min-height: 83px;
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .dev-summary-icon {
+        font-size: 25px;
+        min-width: 28px;
+    }
+
+    .dev-summary-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .dev-summary-card p {
+        font-size: 11px;
+    }
+
+    .dev-summary-card h2 {
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .dev-profile-panel {
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 14px;
+    }
+
+    .dev-photo-wrap {
+        flex-basis: 125px;
+        width: 125px;
+        height: 125px;
+    }
+
+    .dev-profile-main {
+        width: 100%;
+    }
+
+    .dev-name-line {
+        justify-content: center;
+    }
+
+    .dev-profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .dev-quick-panel {
+        display: block;
+    }
+
+    .dev-quick-panel h2 {
+        display: flex;
+    }
+
+    .dev-action {
+        margin-bottom: 9px;
+    }
+
+    .dev-panel {
+        padding: 15px 13px;
+    }
+
+    .salary-row {
+        grid-template-columns: 94px minmax(40px, 1fr) auto;
+        gap: 7px;
+    }
+
+    .salary-row label,
+    .salary-row strong {
+        font-size: 11px;
+    }
+
+    .salary-row strong {
+        min-width: 68px;
+    }
+
+    .info-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dev-date-chip {
+        font-size: 11px;
+        padding: 9px 10px;
+    }
+
+    .dev-name-line h2 {
+        font-size: 23px;
+    }
+}

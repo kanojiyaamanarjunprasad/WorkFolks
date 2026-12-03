@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workfolk | People. Teams. Workplace.</title>
+
+    <meta name="description"
+          content="Workfolk is a workforce management platform for employee records, teams, salary information, performance, and workplace operations.">
+
+    <link rel="stylesheet" href="css/public.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header class="public-header">
+        <nav class="navbar">
+
+            <a href="#home" class="brand">
+                <img src="images/ems-logo.jpg" alt="Workfolk Logo">
+                <span>Workfolk</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#statistics">Employee Statistics</a>
+                <a href="#visitor-analytics">Visitor Analytics</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+
+            <a href="/login" class="login-btn">
+                Login
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- ================= HOME SECTION ================= -->
+
+    <main>
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-subtitle">
+                    WORKFORCE MANAGEMENT PLATFORM
+                </p>
+
+                <h1>
+                    Welcome to Our
+                    <span>Workfolk</span>
+                </h1>
+
+                <p class="hero-description">
+                    A centralized platform for managing employee records, teams, salary information,
+                    performance, and everyday workforce operations with clarity and efficiency.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#about" class="primary-btn">
+                        Explore Our Company
+                    </a>
+
+                    <a href="/login" class="secondary-btn">
+                        Employee Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT US ================= -->
+
+        <section class="about-section" id="about">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">GET TO KNOW US</p>
+
+                <h2>About Us</h2>
+
+                <p>
+                    Discover how Workfolk brings people, teams, and workplace operations
+                    together in one organized platform.
+                </p>
+
+            </div>
+
+            <div class="about-content">
+
+                <div class="about-image">
+                    <img src="images/ems-logo.jpg"
+                         alt="Workfolk Logo">
+                </div>
+
+                <div class="about-text">
+
+                    <h3>Who We Are</h3>
+
+                    <p>
+                        Workfolk is a centralized workforce management platform designed
+                        to organize employee information, support managers, and
+                        keep workplace operations structured and accessible.
+                    </p>
+
+                    <p>
+                        It brings employee records, salary information, team details, and
+                        performance information together in one place, helping
+                        the organization manage its workforce efficiently.
+                    </p>
+
+                    <p>
+                        Workfolk provides role-based access for Admins, Managers, and
+                        Developers. Each Manager has an independent workspace
+                        and can manage only the employees assigned to their
+                        account. Managers cannot access or modify another
+                        Manager’s employees, while Developers can access the
+                        information and features permitted by their role.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EMPLOYEE STATISTICS ================= -->
+
+        <section class="statistics-section" id="statistics">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">OUR ORGANIZATION</p>
+
+                <h2>Employee Statistics</h2>
+
+                <p>
+                    Get an overview of employee distribution
+                    across our organization.
+                </p>
+
+            </div>
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">👥</div>
+
+                    <h3>Total Employees</h3>
+
+                    <p id="totalEmployees">--</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">💻</div>
+
+                    <h3>Developers</h3>
+
+                    <p id="totalDevelopers">--</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">👔</div>
+
+                    <h3>Managers</h3>
+
+                    <p id="totalManagers">--</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VISITOR ANALYTICS ================= -->
+
+        <section class="visitor-section" id="visitor-analytics">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">WEBSITE ACTIVITY</p>
+
+                <h2>Visitor Analytics</h2>
+
+                <p>
+                    Monitor website engagement through visit statistics
+                    and historical visitor activity.
+                </p>
+
+            </div>
+
+
+            <div class="visitor-summary">
+
+                <div class="visitor-card">
+
+                    <div class="visitor-card-icon">🌐</div>
+
+                    <div>
+                        <h3>Total Visits</h3>
+                        <p id="totalVisits">0</p>
+                    </div>
+
+                </div>
+
+
+                <div class="visitor-card">
+
+                    <div class="visitor-card-icon">📅</div>
+
+                    <div>
+                        <h3>Today's Visits</h3>
+                        <p id="todayVisits">0</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="visitor-chart-card">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <h3>Visitor Growth Over Time</h3>
+
+                        <p>
+                            A chronological view of recorded website visits.
+                        </p>
+                    </div>
+
+                    <span class="live-indicator">
+                        <span class="live-dot"></span>
+                        Live Updates
+                    </span>
+
+                </div>
+
+
+                <div class="visitor-chart-container">
+
+                    <canvas id="visitorChart"></canvas>
+
+                </div>
+
+
+                <p id="visitorUpdateTime">
+                    Waiting for visitor data...
+                </p>
+
+            </div>
+
+
+            <div class="visitor-history-card">
+
+                <h3>Recent Website Visits</h3>
+
+                <p>
+                    Review the date and time of recorded website visits.
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="visitor-table">
+
+                        <thead>
+                            <tr>
+                                <th>Visit Number</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Visits in Interval</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="visitorHistoryBody">
+
+                            <tr>
+                                <td colspan="4">
+                                    Loading visitor history...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACT US ================= -->
+
+        <section class="contact-section" id="contact">
+
+            <div class="section-heading">
+
+                <p class="section-subtitle">GET IN TOUCH</p>
+
+                <h2>Contact Us</h2>
+
+                <p>
+                    Have a question or require assistance?
+                    Feel free to get in touch with us.
+                </p>
+
+            </div>
+
+            <div class="contact-content">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">✉</div>
+
+                    <h3>Email</h3>
+
+                    <p>
+                        <a href="mailto:kanojiyaamanarjunprasad@gmail.com">
+                            kanojiyaamanarjunprasad@gmail.com
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">📍</div>
+
+                    <h3>Address</h3>
+
+                    <p>
+                        Gulmohar Cross Road No. 9,
+                        JVPD Scheme, Juhu,
+                        Mumbai – 400049,
+                        Maharashtra, India.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">☎</div>
+
+                    <h3>Phone</h3>
+
+                    <p>
+                        <a href="tel:8856001247">
+                            8856001247
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="public-footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h2>Workfolk</h2>
+
+                <p>
+                    People, Teams &amp; Workplace Management
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#statistics">Employee Statistics</a>
+                <a href="#visitor-analytics">Visitor Analytics</a>
+                <a href="#contact">Contact Us</a>
+
+                <a href="/login">Login</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear"></span>
+                Workfolk. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/public.js"></script>
+
+</body>
+
+</html>

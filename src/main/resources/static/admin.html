@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Workfolk</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="images/ems-logo.jpg" alt="Workfolk Logo">
+            </div>
+
+            <div class="brand-text">
+                <h2>Workfolk</h2>
+                <small>People & Workforce Management</small>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <button class="nav-link active" data-section="overview">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Overview</span>
+        </button>
+
+        <button class="nav-link" data-section="users">
+            <i class="fa-solid fa-users"></i>
+            <span>User Management</span>
+        </button>
+
+        <button class="nav-link" data-section="employees">
+            <i class="fa-solid fa-id-card"></i>
+            <span>Employee Management</span>
+        </button>
+
+        <button class="nav-link" data-section="create">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Create Account</span>
+        </button>
+
+        <p class="nav-heading system-heading">ADMINISTRATION</p>
+
+        <button class="nav-link" data-section="security">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Roles & Permissions</span>
+        </button>
+
+        <button class="nav-link" data-section="activity">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Login Activity</span>
+        </button>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-security">
+                <div class="security-symbol">
+                    <i class="fa-solid fa-shield-check"></i>
+                </div>
+
+                <div>
+                    <strong>Secure Workspace</strong>
+                    <small>Administrator Panel</small>
+                </div>
+            </div>
+
+            <a href="index.html" class="sidebar-public">
+                <i class="fa-solid fa-globe"></i>
+                Public Website
+            </a>
+
+            <button class="logout-button" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workfolk</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <strong id="breadcrumb">Overview</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    Admin Panel
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>System Admin</small>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- OVERVIEW -->
+            <section class="page-section active" id="overview">
+
+                <div class="page-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            <i class="fa-solid fa-house"></i>
+                            CONTROL CENTER
+                        </span>
+
+                        <h1>Admin Dashboard</h1>
+
+                        <p>Manage accounts, permissions and system access.</p>
+                    </div>
+
+                    <div class="date-box">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="todayDate"></span>
+                    </div>
+
+                </div>
+
+                <!-- WELCOME BANNER -->
+                <div class="welcome-banner">
+
+                    <div class="banner-content">
+
+                        <span class="banner-label">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            ADMINISTRATOR PANEL
+                        </span>
+
+                        <h2>Welcome to your control center!</h2>
+
+                        <p>
+                            Manage your Workfolk users, control access
+                            and maintain system security.
+                        </p>
+
+                        <button class="banner-button" data-go="create">
+                            Create New Account
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="banner-art">
+                        <div class="banner-circle">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                    </div>
+
+                    <div class="banner-decoration decoration-one"></div>
+                    <div class="banner-decoration decoration-two"></div>
+
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Account Statistics</h3>
+                        <p>Overview of registered system users</p>
+                    </div>
+
+                    <span id="connectionStatus">
+                        <i class="fa-solid fa-circle"></i>
+                        API Not Connected
+                    </span>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card blue-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <span class="stat-tag">TOTAL</span>
+                        </div>
+
+                        <span class="stat-label">Total Users</span>
+                        <h2 id="totalUsers">—</h2>
+                        <small>Registered accounts</small>
+
+                    </div>
+
+                    <div class="stat-card green-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                            <span class="stat-tag">ACTIVE</span>
+                        </div>
+
+                        <span class="stat-label">Active Users</span>
+                        <h2 id="activeUsers">—</h2>
+                        <small>Accounts enabled</small>
+
+                    </div>
+
+                    <div class="stat-card orange-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <span class="stat-tag">MANAGEMENT</span>
+                        </div>
+
+                        <span class="stat-label">Managers</span>
+                        <h2 id="managerUsers">—</h2>
+                        <small>Employee management</small>
+
+                    </div>
+
+                    <div class="stat-card purple-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span class="stat-tag">EMPLOYEES</span>
+                        </div>
+
+                        <span class="stat-label">Employee Accounts</span>
+                        <h2 id="developerUsers">—</h2>
+                        <small>Employee dashboard access</small>
+
+                    </div>
+
+                </div>
+
+                <!-- QUICK ACTIONS AND ROLES -->
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Common administration tasks</p>
+                            </div>
+
+                            <span class="heading-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </span>
+                        </div>
+
+                        <button class="action-row" data-go="create">
+
+                            <span class="action-icon blue-bg">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </span>
+
+                            <span class="action-text">
+                                <strong>Create Account</strong>
+                                <small>Add Manager or Employee</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+                        <button class="action-row" data-go="users">
+
+                            <span class="action-icon green-bg">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </span>
+
+                            <span class="action-text">
+                                <strong>Manage Users</strong>
+                                <small>Review and update accounts</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+                        <button class="action-row" data-go="security">
+
+                            <span class="action-icon orange-bg">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </span>
+
+                            <span class="action-text">
+                                <strong>Roles & Permissions</strong>
+                                <small>Review access permissions</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>System Roles</h3>
+                                <p>Responsibilities of each role</p>
+                            </div>
+
+                            <span class="heading-icon purple-heading">
+                                <i class="fa-solid fa-id-badge"></i>
+                            </span>
+                        </div>
+
+                        <div class="role-row">
+                            <span class="role-icon admin-bg">
+                                <i class="fa-solid fa-shield"></i>
+                            </span>
+
+                            <div>
+                                <strong>Administrator</strong>
+                                <small>Account and access control</small>
+                            </div>
+
+                            <span class="role-label admin-label">ADMIN</span>
+                        </div>
+
+                        <div class="role-row">
+                            <span class="role-icon manager-bg">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </span>
+
+                            <div>
+                                <strong>Manager</strong>
+                                <small>Employee management</small>
+                            </div>
+
+                            <span class="role-label manager-label">MANAGER</span>
+                        </div>
+
+                        <div class="role-row">
+                            <span class="role-icon developer-bg">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+
+                            <div>
+                                <strong>Employee</strong>
+                                <small>Access based on assigned designation</small>
+                            </div>
+
+                            <span class="role-label developer-label">EMPLOYEE</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RECENT USERS -->
+                <div class="panel recent-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recently Added Users</h3>
+                            <p>Latest registered login accounts</p>
+                        </div>
+
+                        <button class="text-button" data-go="users">
+                            View All <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>LOGIN ID</th>
+                                    <th>ROLE</th>
+                                    <th>STATUS</th>
+                                    <th>CREATED</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentUsers">
+                                <tr>
+                                    <td colspan="5" class="empty">
+                                        Backend integration pending.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- USER MANAGEMENT -->
+            <section class="page-section" id="users">
+
+                <div class="page-header">
+
+                    <div>
+                        <span class="eyebrow">ACCOUNT DIRECTORY</span>
+                        <h1>User Management</h1>
+                        <p>Search and manage Workfolk login accounts.</p>
+                    </div>
+
+                    <button class="primary-button" data-go="create">
+                        <i class="fa-solid fa-plus"></i>
+                        Create Account
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Registered Accounts</h3>
+                            <p>Manage Manager and Employee accounts</p>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+
+                        <input
+                            type="search"
+                            id="userSearch"
+                            placeholder="Search by name or login ID..."
+                        >
+
+                        <select id="roleFilter">
+                            <option value="">All Roles</option>
+                            <option value="MANAGER">Manager</option>
+                            <option value="EMPLOYEE">Employee</option>
+                            <option value="DEVELOPER">Developer (Legacy)</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+
+                        <button class="outline-button" id="refreshUsers">
+                            <i class="fa-solid fa-rotate"></i>
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>LOGIN ID</th>
+                                    <th>ROLE</th>
+                                    <th>STATUS</th>
+                                    <th>CREATED</th>
+                                    <th>EMPLOYEE</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="usersTable">
+                                <tr>
+                                    <td colspan="7" class="empty">
+                                        Loading user accounts...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- EMPLOYEE MANAGEMENT -->
+            <section class="page-section" id="employees">
+
+                <div class="page-header">
+
+                    <div>
+                        <span class="eyebrow">EMPLOYEE DIRECTORY</span>
+                        <h1>Employee Management</h1>
+                        <p>Manage employee records across all Managers.</p>
+                    </div>
+
+                    <button class="primary-button" id="showEmployeeForm">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Employee
+                    </button>
+
+                </div>
+
+                <!-- EMPLOYEE FORM -->
+                <div class="panel" id="employeeFormPanel" style="display: none;">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="employeeFormTitle">Add New Employee</h3>
+                            <p>Create an employee record and assign a Manager.</p>
+                        </div>
+                    </div>
+
+                    <form id="employeeForm">
+
+                        <label>
+                            Employee ID
+
+                            <input
+                                type="number"
+                                id="employeeId"
+                                required
+                                min="1"
+                                placeholder="Enter employee ID"
+                            >
+                        </label>
+
+                        <label>
+                            Employee Name
+
+                            <input
+                                type="text"
+                                id="employeeName"
+                                required
+                                maxlength="100"
+                                placeholder="Enter employee name"
+                            >
+                        </label>
+
+                        <label>
+                            Salary
+
+                            <input
+                                type="number"
+                                id="employeeSalary"
+                                required
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter salary"
+                            >
+                        </label>
+
+                        <label>
+                            Designation
+
+                            <input
+                                type="text"
+                                id="employeeRole"
+                                required
+                                maxlength="100"
+                                placeholder="Developer, HR, Tester, Accountant, etc."
+                            >
+                        </label>
+
+                        <label>
+                            Extra Information
+
+                            <input
+                                type="text"
+                                id="employeeExtraInfo"
+                                required
+                                placeholder="Enter additional information"
+                            >
+                        </label>
+
+                        <label>
+                            Assign Manager
+
+                            <select id="employeeManager" required>
+                                <option value="">Loading Managers...</option>
+                            </select>
+                        </label>
+
+                        <button type="submit" class="primary-button" id="saveEmployeeButton">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Employee
+                        </button>
+
+                        <button type="button" class="outline-button" id="cancelEmployeeForm">
+                            Cancel
+                        </button>
+
+                        <p id="employeeFormMessage" class="form-message"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- EMPLOYEE TABLE -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>All Employees</h3>
+                            <p>Employee records belonging to every Manager.</p>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+
+                        <input
+                            type="search"
+                            id="employeeSearch"
+                            placeholder="Search by employee name or ID..."
+                        >
+
+                        <button class="outline-button" id="refreshEmployees">
+                            <i class="fa-solid fa-rotate"></i>
+                            Refresh
+                        </button>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>NAME</th>
+                                    <th>SALARY</th>
+                                    <th>DESIGNATION</th>
+                                    <th>EXTRA INFO</th>
+                                    <th>MANAGER</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="employeesTable">
+                                <tr>
+                                    <td colspan="7" class="empty">
+                                        Employee records will appear here.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CREATE ACCOUNT -->
+            <section class="page-section" id="create">
+
+                <div class="page-header">
+
+                    <div>
+                        <span class="eyebrow">NEW USER</span>
+                        <h1>Create Account</h1>
+                        <p>Create login credentials for a Manager or Employee.</p>
+                    </div>
+
+                </div>
+
+                <div class="form-layout">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Account Details</h3>
+                                <p>Enter user information and assign an account type.</p>
+                            </div>
+
+                            <span class="heading-icon">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </span>
+                        </div>
+
+                        <form id="createUserForm">
+
+                            <label>
+                                Full Name
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    required
+                                    maxlength="100"
+                                    placeholder="Enter full name"
+                                >
+                            </label>
+
+                            <label>
+                                Login ID
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    required
+                                    minlength="4"
+                                    maxlength="50"
+                                    placeholder="Enter unique login ID"
+                                >
+                            </label>
+
+                            <label>
+                                Account Type
+
+                                <select id="newRole" required>
+                                    <option value="">Select Account Type</option>
+                                    <option value="MANAGER">Manager</option>
+                                    <option value="EMPLOYEE">Employee</option>
+                                </select>
+                            </label>
+
+                            <!-- Employee selector is added dynamically by admin.js -->
+
+                            <label>
+                                Temporary Password
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    required
+                                    minlength="10"
+                                    placeholder="Minimum 10 characters"
+                                >
+                            </label>
+
+                            <div class="form-notice">
+                                <i class="fa-solid fa-lock"></i>
+
+                                Passwords must be securely hashed using
+                                BCrypt on the server.
+                            </div>
+
+                            <button type="submit" class="primary-button">
+                                <i class="fa-solid fa-user-plus"></i>
+                                Create Account
+                            </button>
+
+                            <p id="formMessage" class="form-message"></p>
+
+                        </form>
+
+                    </div>
+
+                    <div class="panel help-panel">
+
+                        <div class="help-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h3>Account Security</h3>
+
+                        <p>
+                            Follow these practices when creating
+                            new employee login accounts.
+                        </p>
+
+                        <ul>
+                            <li>Give each user a unique login ID.</li>
+                            <li>Use a strong temporary password.</li>
+                            <li>Link an Employee account to an existing employee record.</li>
+                            <li>The employee's designation determines the dashboard title.</li>
+                            <li>Deactivate accounts when necessary.</li>
+                        </ul>
+
+                        <div class="help-warning">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Admin accounts cannot be created through this form.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SECURITY -->
+            <section class="page-section" id="security">
+
+                <div class="page-header">
+
+                    <div>
+                        <span class="eyebrow">ACCESS CONTROL</span>
+                        <h1>Roles & Permissions</h1>
+                        <p>Understand the responsibilities of each system role.</p>
+                    </div>
+
+                </div>
+
+                <div class="permission-grid">
+
+                    <div class="panel permission admin-permission">
+
+                        <div class="permission-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h3>Administrator</h3>
+
+                        <p>Controls user accounts and system access.</p>
+
+                        <ul>
+                            <li>Create Manager accounts</li>
+                            <li>Create Employee accounts</li>
+                            <li>Reset passwords</li>
+                            <li>Activate or deactivate accounts</li>
+                            <li>Manage role permissions</li>
+                        </ul>
+
+                        <span>System Administration</span>
+
+                    </div>
+
+                    <div class="panel permission manager-permission">
+
+                        <div class="permission-icon">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+
+                        <h3>Manager</h3>
+
+                        <p>Manages employee information.</p>
+
+                        <ul>
+                            <li>Add employees</li>
+                            <li>View employee records</li>
+                            <li>Update employee details</li>
+                            <li>Delete employee records</li>
+                            <li>View employee statistics</li>
+                        </ul>
+
+                        <span>Employee Management</span>
+
+                    </div>
+
+                    <div class="panel permission developer-permission">
+
+                        <div class="permission-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <h3>Employee</h3>
+
+                        <p>Uses a dashboard based on the assigned designation.</p>
+
+                        <ul>
+                            <li>Access Employee Dashboard</li>
+                            <li>View own permitted employee information</li>
+                            <li>View permitted team information</li>
+                            <li>No employee modification by default</li>
+                        </ul>
+
+                        <span>Employee Access</span>
+
+                    </div>
+
+                </div>
+
+                <div class="security-note">
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+                        <strong>Important security rule</strong>
+                        <p>
+                            Permissions must be enforced by Spring Security
+                            on the server, not just hidden in the frontend.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- LOGIN ACTIVITY -->
+            <section class="page-section" id="activity">
+
+                <div class="page-header">
+
+                    <div>
+                        <span class="eyebrow">AUDIT TRAIL</span>
+                        <h1>Login Activity</h1>
+                        <p>Review account sign-in history.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Sign-ins</h3>
+                            <p>Authentication activity recorded by the server.</p>
+                        </div>
+
+                        <span class="heading-icon">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </span>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>USER</th>
+                                    <th>ROLE</th>
+                                    <th>EVENT</th>
+                                    <th>DATE & TIME</th>
+                                    <th>RESULT</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="activityTable">
+                                <tr>
+                                    <td colspan="5" class="empty">
+                                        Login activity backend is not connected yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="footer">
+
+            <span>
+                © <span id="year"></span>
+                Workfolk
+            </span>
+
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Admin Control Center
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>

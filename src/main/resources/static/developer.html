@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workfolk | Employee Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/developer-dashboard.css">
+<script src="js/developer.js" defer></script>
+</head>
+
+<body class="developer-page">
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar dev-sidebar" id="devSidebar">
+
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="images/ems-logo.jpg" alt="Workfolk Logo">
+      </div>
+      <div>
+        <strong>Workfolk</strong>
+        <span>People & Workforce Management</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav dev-nav">
+      <a class="nav-link active" href="#devDashboard">
+        <span class="nav-ico">⌂</span>Dashboard
+      </a>
+
+      <a class="nav-link" href="#myProfile">
+        <span class="nav-ico">♙</span>My Profile
+      </a>
+
+      <a class="nav-link" href="#salaryOverview">
+        <span class="nav-ico">▱</span>My Salary
+      </a>
+
+      <a class="nav-link" href="#myInformation">
+        <span class="nav-ico">▥</span>My Information
+      </a>
+
+      <a class="nav-link" href="#teamDevelopers">
+        <span class="nav-ico">♧</span>My Team
+      </a>
+
+      <a class="nav-link" href="#companyInfo">
+        <span class="nav-ico">▦</span>Company Info
+      </a>
+    </nav>
+
+    <div class="dev-sidebar-bottom">
+
+      <!-- LOGOUT -->
+      <a class="nav-link logout-link" href="#" id="logoutLink">
+        <span class="nav-ico">⇥</span>Logout
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content dev-main">
+
+    <!-- TOPBAR -->
+    <header class="topbar dev-topbar">
+
+      <button class="icon-button menu-toggle"
+              id="devMenuToggle"
+              aria-label="Toggle menu">
+        ☰
+      </button>
+
+      <div class="topbar-title">
+        Workfolk
+      </div>
+
+      <div class="topbar-right">
+
+        <span class="dev-notification" aria-label="Notifications">
+          ♧<i></i>
+        </span>
+
+        <div class="profile-chip">
+          <div class="avatar small-avatar" id="topAvatar">E</div>
+
+          <div>
+            <strong id="topName">Employee</strong>
+            <span id="topRole">Employee</span>
+          </div>
+
+          <span class="profile-chevron">⌄</span>
+        </div>
+
+      </div>
+    </header>
+
+
+    <!-- EMPLOYEE DASHBOARD -->
+    <section class="developer-dashboard" id="devDashboard">
+
+      <!-- HEADING -->
+      <div class="dev-heading">
+
+        <div class="dev-heading-left">
+
+          <span class="dev-code-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"
+                 width="25"
+                 height="25"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="7" r="4"
+                      stroke="currentColor"
+                      stroke-width="2"/>
+              <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"/>
+              <path d="M10 14L12 17L14 14"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"/>
+            </svg>
+          </span>
+
+          <div>
+            <h1 id="dashboardHeading">Employee Dashboard</h1>
+            <p id="dashboardSubtitle">Your personal overview, salary and key information</p>
+          </div>
+
+        </div>
+
+        <div class="dev-date-chip">
+          <span>▣</span>
+          <span id="devDate">Loading date...</span>
+          <i></i>
+          <span>◷</span>
+          <span id="devTime">--:--</span>
+        </div>
+
+      </div>
+
+
+      <!-- SUMMARY CARDS -->
+      <div class="dev-summary-grid">
+
+        <article class="dev-summary-card role-card">
+          <span class="dev-summary-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"
+                 width="24"
+                 height="24"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="7" r="4"
+                      stroke="currentColor"
+                      stroke-width="2"/>
+              <path d="M4 21C4 16.6 7.6 13 12 13C16.4 13 20 16.6 20 21"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"/>
+            </svg>
+          </span>
+
+          <div>
+            <p>My Role</p>
+            <h2 id="myRole">Employee</h2>
+          </div>
+        </article>
+
+
+        <article class="dev-summary-card salary-card">
+          <span class="dev-summary-icon">▰</span>
+
+          <div>
+            <p>My Salary</p>
+            <h2 id="mySalary">—</h2>
+          </div>
+
+          <span class="summary-watermark">₹</span>
+        </article>
+
+
+        <article class="dev-summary-card joined-card">
+          <span class="dev-summary-icon">♙</span>
+
+          <div>
+            <p>Employee ID</p>
+            <h2 id="summaryEmployeeId">—</h2>
+          </div>
+        </article>
+
+
+        <article class="dev-summary-card employment-card">
+          <span class="dev-summary-icon">▤</span>
+
+          <div>
+            <p>My Skills / Information</p>
+            <h2 id="summarySkills">—</h2>
+          </div>
+        </article>
+
+      </div>
+
+
+      <!-- PROFILE AND QUICK ACTIONS -->
+      <div class="dev-profile-actions-row">
+
+        <section class="dev-panel dev-profile-panel" id="myProfile">
+
+          <div class="dev-photo-wrap">
+
+            <div class="dev-photo" id="devPhoto">
+              <span id="photoInitials">E</span>
+            </div>
+
+            <label class="photo-upload" title="Choose a profile photo">
+              📷
+              <input type="file"
+                     id="photoInput"
+                     accept="image/*"
+                     hidden>
+            </label>
+
+          </div>
+
+
+          <div class="dev-profile-main">
+
+            <div class="dev-name-line">
+              <h2 id="profileName">Employee</h2>
+              <span class="dev-role-badge" id="profileRoleBadge">Employee</span>
+            </div>
+
+
+            <div class="dev-profile-details">
+
+              <div class="detail-column">
+
+                <div class="dev-detail">
+                  <b>♙</b>
+                  <span>Employee ID</span>
+                  <strong id="profileId">—</strong>
+                </div>
+
+                <div class="dev-detail">
+                  <b>♧</b>
+                  <span>Role</span>
+                  <strong id="profileRole">Employee</strong>
+                </div>
+
+              </div>
+
+
+              <div class="detail-column">
+
+                <div class="dev-detail">
+                  <b>₹</b>
+                  <span>Salary</span>
+                  <strong id="profileSalary">—</strong>
+                </div>
+
+                <div class="dev-detail">
+                  <b>▤</b>
+                  <span>Skills / Information</span>
+                  <strong id="profileSkills">—</strong>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="dev-panel dev-quick-panel">
+
+          <h2><span>ϟ</span> Quick Actions</h2>
+
+          <button class="dev-action primary" id="viewProfileBtn">
+            <span>♙</span>View My Profile
+          </button>
+
+          <button class="dev-action" id="downloadPayslipBtn">
+            <span>⇩</span>Download Payslip
+          </button>
+
+          <button class="dev-action" id="updateProfileBtn">
+            <span>✎</span>Update Profile
+          </button>
+
+          <p class="dev-action-note" id="profileActionNote">
+            Employee information is displayed from the existing employee records.
+          </p>
+
+        </section>
+
+      </div>
+
+
+      <!-- SALARY AND TEAM -->
+      <div class="dev-middle-grid">
+
+        <section class="dev-panel dev-salary-panel" id="salaryOverview">
+
+          <h2><span>▥</span> My Salary Overview</h2>
+
+          <div class="salary-bars">
+
+            <div class="salary-row">
+              <label>My Salary</label>
+
+              <div class="salary-track">
+                <span id="mySalaryBar"></span>
+              </div>
+
+              <strong id="salaryBarValue">—</strong>
+            </div>
+
+
+            <div class="salary-row">
+              <label>Team Average</label>
+
+              <div class="salary-track">
+                <span id="teamSalaryBar" class="team-bar"></span>
+              </div>
+
+              <strong id="teamAverage">—</strong>
+            </div>
+
+
+            <div class="salary-row">
+              <label>Company Average</label>
+
+              <div class="salary-track">
+                <span id="companySalaryBar" class="company-bar"></span>
+              </div>
+
+              <strong id="companyAverage">—</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- TEAM TABLE -->
+        <section class="dev-panel dev-team-panel" id="teamDevelopers">
+
+          <h2 id="teamHeading"><span>♧</span> My Team</h2>
+
+          <div class="dev-table-wrap">
+
+            <table class="dev-table">
+
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Designation</th>
+                </tr>
+              </thead>
+
+              <tbody id="developerTeamBody">
+                <tr>
+                  <td colspan="3">Loading team members...</td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- INFORMATION AND ACTIVITY -->
+      <div class="dev-bottom-grid">
+
+        <section class="dev-panel dev-info-panel" id="myInformation">
+
+          <h2><span>ⓘ</span> My Information</h2>
+
+          <div class="info-tiles">
+
+            <article class="info-tile experience-tile">
+              <span>♙</span>
+              <strong>Employee ID</strong>
+              <b id="experienceValue">—</b>
+            </article>
+
+            <article class="info-tile team-tile">
+              <span>♧</span>
+              <strong>Team</strong>
+              <b id="teamValue">—</b>
+            </article>
+
+            <article class="info-tile projects-tile">
+              <span>▤</span>
+              <strong>Role</strong>
+              <b id="projectsValue">Employee</b>
+            </article>
+
+            <article class="info-tile status-tile">
+              <span>₹</span>
+              <strong>Salary</strong>
+              <b id="statusValue">—</b>
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <section class="dev-panel dev-activity-panel" id="companyInfo">
+
+          <h2><span>◷</span> Recent Activity</h2>
+
+          <div id="recentActivity" class="activity-empty">
+            Activity history is not stored in the current database.
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <p class="dev-data-note" id="dataNote">
+        Dashboard information is loaded from the existing employee API.
+      </p>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="dev-toast" id="devToast" role="status"></div>
+
+
+<!-- LOGOUT SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const logoutLink = document.getElementById("logoutLink");
+
+    if (!logoutLink) return;
+
+    logoutLink.addEventListener("click", async function (event) {
+
+        event.preventDefault();
+
+        // Read the CSRF token generated by Spring Security.
+        function getCookie(name) {
+
+            const cookies = document.cookie.split(";");
+
+            for (const cookie of cookies) {
+
+                const trimmedCookie = cookie.trim();
+
+                if (trimmedCookie.startsWith(name + "=")) {
+                    return decodeURIComponent(
+                        trimmedCookie.substring(name.length + 1)
+                    );
+                }
+            }
+
+            return null;
+        }
+
+        const csrfToken = getCookie("XSRF-TOKEN");
+
+        try {
+
+            const headers = {};
+
+            if (csrfToken) {
+                headers["X-XSRF-TOKEN"] = csrfToken;
+            }
+
+            const response = await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: headers
+            });
+
+            if (response.ok || response.redirected) {
+
+                // Return to homepage after successful logout.
+                window.location.replace("/");
+
+            } else {
+
+                alert("Unable to logout. Please try again.");
+
+            }
+
+        } catch (error) {
+
+            console.error("Logout error:", error);
+
+            alert("Logout failed. Please try again.");
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

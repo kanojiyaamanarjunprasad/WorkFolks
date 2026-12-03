@@ -1,8 +1,8 @@
 # WorkFolks
 
-A role-based Employee Management System built using **Java, Spring Boot, MySQL, HTML, CSS and JavaScript**.
+A role-based Employee Management System built using **Java 21, Spring Boot, MySQL, Spring Security, HTML, CSS and JavaScript**.
 
-WorkFolks is designed to simplify employee management through separate dashboards for Admin, Manager and Developer roles. It provides centralized administration, manager-specific employee management and developer self-service functionality.
+WorkFolks is designed to simplify employee management through separate dashboards for Admin, Manager and Developer roles. It provides centralized administration, manager-specific employee management, developer self-service functionality, login activity monitoring and public website statistics.
 
 ---
 
@@ -21,42 +21,87 @@ The application follows a layered architecture using Spring Boot and MySQL for b
 - Employee information management.
 - Login activity monitoring.
 - Public website statistics.
+- Secure management of user accounts.
 
 ---
 
-## 2. Technology Stack
+## 2. Key Features
+
+### Admin Dashboard
+- Create and manage Manager accounts.
+- Create and manage Developer accounts.
+- Manage login accounts.
+- Add and manage employee records.
+- Assign employees to Managers.
+- View employee and user statistics.
+- Monitor login activities.
+- View application statistics.
+
+### Manager Dashboard
+- Independent Manager dashboard.
+- View assigned employees.
+- Add new employees.
+- Update employee information.
+- Delete employee records.
+- View employee statistics.
+- View and manage profile information.
+- Access only employees assigned to the logged-in Manager.
+
+### Developer Dashboard
+- Dashboard overview.
+- My Profile.
+- My Salary.
+- My Performance.
+- My Team (Developers).
+- Company Info.
+- Logout.
+
+### Public Website
+- WorkFolks homepage.
+- Public organization statistics.
+- Total employee count.
+- Total developer count.
+- Total manager count.
+- Website visit tracking.
+- Visitor statistics.
+
+---
+
+## 3. Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Java |
-| Backend Framework | Spring Boot |
+| Programming Language | Java 21 |
+| Backend Framework | Spring Boot 4.1.2 |
 | Database | MySQL |
 | ORM | Spring Data JPA / Hibernate |
 | Security | Spring Security |
+| Backend API | Spring MVC / REST |
 | Frontend | HTML5, CSS3, JavaScript |
+| Template Engine | Thymeleaf |
 | Build Tool | Maven |
 | Version Control | Git and GitHub |
 | Development Environment | Visual Studio Code |
 
 ---
 
-## 3. System Role Hierarchy
+## 4. System Role Hierarchy
 
 WorkFolks follows a three-level role-based access hierarchy.
 
 ```text
-                 WORKFOLKS
-                     |
-              ADMINISTRATOR
-                     |
-          +----------+----------+
-          |                     |
-       MANAGER 1             MANAGER 2
-          |                     |
-     +----+----+            +----+----+
-     |    |    |            |    |    |
-   Dev  Dev  Dev          Dev  Dev  Dev
-     1    2    3            4    5    6
+                    WORKFOLKS
+                        |
+                 ADMINISTRATOR
+                        |
+             +----------+----------+
+             |                     |
+          MANAGER 1             MANAGER 2
+             |                     |
+       +-----+-----+         +-----+-----+
+       |     |     |         |     |     |
+      Dev   Dev   Dev       Dev   Dev   Dev
+       1     2     3         4     5     6
 ```
 
 ### Role Responsibilities
@@ -70,9 +115,10 @@ Responsibilities:
 - Access the Admin Dashboard.
 - Create and manage Manager accounts.
 - Create and manage Developer accounts.
+- Manage login accounts.
 - Add and manage employees.
 - Assign employees to Managers.
-- View employee statistics.
+- View employee and user statistics.
 - Monitor login activity.
 - View application statistics.
 
@@ -90,7 +136,7 @@ Responsibilities:
 - View dashboard statistics.
 - Manage their own profile.
 
-**Important:** One Manager cannot access or modify another Manager's employees.
+**Manager Isolation:** One Manager cannot access or modify another Manager's employees.
 
 #### 3. Developer
 
@@ -106,9 +152,11 @@ Dashboard sections:
 - Company Info
 - Logout
 
+Developer accounts are linked to employee records. The application also supports existing Developer accounts alongside Employee login accounts for the developer-facing team functionality.
+
 ---
 
-## 4. Application Workflow
+## 5. Application Workflow
 
 ### Overall Application Workflow
 
@@ -122,7 +170,7 @@ flowchart TD
     D -->|Valid| F{Identify User Role}
     F -->|Admin| G[Admin Dashboard]
     F -->|Manager| H[Manager Dashboard]
-    F -->|Developer| I[Developer Dashboard]
+    F -->|Developer / Employee| I[Developer Dashboard]
     G --> J[Manage Users and Employees]
     H --> K[Manage Assigned Employees]
     I --> L[Access Personal Dashboard]
@@ -137,7 +185,7 @@ flowchart TD
 flowchart TD
     A[Admin Login] --> B[Admin Dashboard]
     B --> C[Manage Managers]
-    B --> D[Manage Developers]
+    B --> D[Manage Developer Accounts]
     B --> E[Manage Employees]
     B --> F[View Statistics]
     B --> G[Login Activity]
@@ -182,24 +230,24 @@ flowchart TD
 
 ---
 
-## 5. System Architecture
+## 6. System Architecture
 
 WorkFolks uses a layered backend architecture.
 
 ```text
-              USER INTERFACE
-                    |
-          HTML + CSS + JavaScript
-                    |
-                CONTROLLER
-                    |
-                 SERVICE
-                    |
-                REPOSITORY
-                    |
-                  ENTITY
-                    |
-                MYSQL DB
+                 USER INTERFACE
+                       |
+             HTML + CSS + JavaScript
+                       |
+                  CONTROLLER
+                       |
+                    SERVICE
+                       |
+                  REPOSITORY
+                       |
+                    ENTITY
+                       |
+                   MYSQL DB
 ```
 
 ### Backend Layers
@@ -210,7 +258,7 @@ WorkFolks uses a layered backend architecture.
 | Service | Contains application business logic |
 | Repository | Communicates with the database |
 | Entity | Represents database tables |
-| DTO | Transfers data between application layers |
+| DTO | Transfers structured data between application layers |
 | Config | Manages security and application configuration |
 
 ### Architecture Explanation
@@ -224,13 +272,16 @@ WorkFolks uses a layered backend architecture.
 
 ---
 
-## 6. Project Directory Structure
+## 7. Project Directory Structure
+
+The following structure reflects the actual project files.
 
 ```text
 WorkFolks/
 │
 ├── .mvn/
 │   └── wrapper/
+│       └── maven-wrapper.properties
 │
 ├── src/
 │   │
@@ -285,8 +336,20 @@ WorkFolks/
 │   │       │
 │   │       ├── static/
 │   │       │   ├── css/
+│   │       │   │   ├── admin.css
+│   │       │   │   ├── developer-dashboard.css
+│   │       │   │   ├── public.css
+│   │       │   │   └── style.css
+│   │       │   │
 │   │       │   ├── js/
+│   │       │   │   ├── admin.js
+│   │       │   │   ├── app.js
+│   │       │   │   ├── developer.js
+│   │       │   │   └── public.js
+│   │       │   │
 │   │       │   ├── images/
+│   │       │   │   └── ems-logo.jpg
+│   │       │   │
 │   │       │   ├── admin.html
 │   │       │   ├── developer.html
 │   │       │   ├── index.html
@@ -299,35 +362,54 @@ WorkFolks/
 │   │
 │   └── test/
 │       └── java/
+│           └── com/aman/employeemanagementsystem/
+│               └── EmployeeManagementSystemApplicationTests.java
 │
 ├── .gitattributes
 ├── .gitignore
+├── README.md
+├── HELP.md
 ├── mvnw
 ├── mvnw.cmd
 └── pom.xml
 ```
 
+### Important Project Files
+
+| File | Purpose |
+|---|---|
+| EmployeeManagementSystemApplication.java | Main Spring Boot application entry point |
+| SecurityConfig.java | Application security configuration |
+| EmployeeController.java | Employee management APIs |
+| AdminController.java | Admin management APIs |
+| EmployeeService.java | Employee business logic |
+| AppUser.java | Login account entity |
+| Employee.java | Employee entity |
+| application.properties | Database and application configuration |
+| pom.xml | Maven dependencies and build configuration |
+| README.md | Project documentation |
+
 ---
 
-## 7. Database Configuration
+## 8. Database Configuration
 
 WorkFolks uses MySQL as its relational database.
 
-Database name:
+### Database Name
 
 ```sql
 employee_management_system
 ```
 
-Create the database:
+### Create Database
 
 ```sql
 CREATE DATABASE employee_management_system;
 ```
 
-Configure the database credentials using environment variables.
+### Database Configuration
 
-The application uses these properties:
+The application uses the following properties:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/employee_management_system
@@ -335,7 +417,9 @@ spring.datasource.username=root
 spring.datasource.password=${DB_PASSWORD}
 ```
 
-Additional environment variables:
+### Environment Variables
+
+The application uses these environment variables:
 
 ```text
 DB_PASSWORD
@@ -344,28 +428,45 @@ EMS_ADMIN_PASSWORD
 EMS_ADMIN_RESET_PASSWORD
 ```
 
+- `DB_PASSWORD`: MySQL database password.
+- `EMS_ADMIN_USERNAME`: Initial Admin username.
+- `EMS_ADMIN_PASSWORD`: Initial Admin password.
+- `EMS_ADMIN_RESET_PASSWORD`: Temporary Admin password reset configuration.
+
 **Security Note:** Never commit actual database passwords or administrator credentials to GitHub.
 
-The application is configured with:
+### Hibernate Configuration
 
 ```properties
 spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
 ```
 
-Therefore, ensure the required database tables and schema are available before running the application.
+Since `ddl-auto=none` is configured, Hibernate does not automatically create or update database tables.
+
+Ensure the required database schema and tables are available before running the application.
+
+The main entity classes represent:
+
+- `app_users`
+- `employees`
+- `login_activity`
+- `website_visits`
 
 ---
 
-## 8. Installation and Setup
+## 9. Installation and Setup
 
 ### Prerequisites
 
-Install the following:
+Install the following software:
 
-- Java JDK
+- Java JDK 21
 - MySQL Server
 - Git
-- Maven (optional, as the project includes Maven Wrapper)
+- Maven (optional, because the project includes Maven Wrapper)
+- Visual Studio Code (recommended)
 
 ### Step 1: Clone the Repository
 
@@ -381,21 +482,19 @@ cd WorkFolks
 
 ### Step 3: Create the Database
 
+Open MySQL and execute:
+
 ```sql
 CREATE DATABASE employee_management_system;
 ```
 
+Make sure the required tables and schema are also available.
+
 ### Step 4: Configure Environment Variables
 
-The application requires the MySQL root password through the `DB_PASSWORD` environment variable.
+Set the required environment variables for database and Admin account configuration.
 
-The Admin account configuration uses:
-
-```text
-EMS_ADMIN_USERNAME
-EMS_ADMIN_PASSWORD
-EMS_ADMIN_RESET_PASSWORD
-```
+Never share or upload actual passwords.
 
 ### Step 5: Run the Application
 
@@ -411,6 +510,8 @@ $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $securePassword).Pass
 .\mvnw.cmd spring-boot:run
 ```
 
+**Note:** The above directory is the original local Windows project path. If you clone the repository into a different location, navigate to that cloned project directory before running the Maven Wrapper command.
+
 ### Step 6: Open the Application
 
 Open your browser and visit:
@@ -421,58 +522,64 @@ http://localhost:8080
 
 ---
 
-## 9. Testing
+## 10. Testing
 
 The application has undergone manual functional testing.
 
 ### Admin Dashboard
 
-- Admin Login
-- Create Manager
-- Create Developer
-- Assign Employee to Manager
-- Update Employee
-- Delete Employee
-- Login Activity
-- Employee Statistics
+| Test Case | Result |
+|---|---|
+| Admin Login | Pass |
+| Create Manager | Pass |
+| Create Developer | Pass |
+| Assign Employee to Manager | Pass |
+| Update Employee | Pass |
+| Delete Employee | Pass |
+| Login Activity | Pass |
+| Employee Statistics | Pass |
 
-**Result:** 8/8 tests passed.
+**Result: 8/8 tests passed.**
 
 ### Manager Dashboard
 
-- Manager Login
-- Dashboard Statistics
-- View Employees
-- Add Employee
-- Update Employee
-- Delete Employee
-- My Profile
-- Logout
-- Manager Isolation
+| Test Case | Result |
+|---|---|
+| Manager Login | Pass |
+| Dashboard Statistics | Pass |
+| View Employees | Pass |
+| Add Employee | Pass |
+| Update Employee | Pass |
+| Delete Employee | Pass |
+| My Profile | Pass |
+| Logout | Pass |
+| Manager Isolation | Pass |
 
-**Result:** 9/9 tests passed.
+**Result: 9/9 tests passed.**
 
 ### Developer Dashboard
 
-Developer dashboard testing is in progress.
+Developer login testing has passed. Remaining Developer Dashboard testing is in progress.
 
 ---
 
-## 10. Security and Access Control
+## 11. Security and Access Control
 
 The application uses Spring Security for authentication and authorization.
 
-Key security considerations:
+Key security features:
 
 - Role-based access control.
 - Separate dashboards for different user roles.
 - Manager-specific employee access.
-- Password configuration through environment variables.
-- Database credentials kept outside source-controlled configuration.
+- Password hashing and password encoding.
+- Secure database credential configuration through environment variables.
+- Protection of employee records according to Manager ownership.
+- Login activity monitoring.
 
 ---
 
-## 11. Future Enhancements
+## 12. Future Enhancements
 
 Potential future improvements:
 
@@ -487,7 +594,7 @@ Potential future improvements:
 
 ---
 
-## 12. Author
+## 13. Author
 
 **Project:** WorkFolks
 

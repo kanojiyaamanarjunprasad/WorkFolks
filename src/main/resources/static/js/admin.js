@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
     // ==================================================
@@ -1879,6 +1878,38 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ==================================================
+    // LOGIN ACTIVITY TIMESTAMP FORMATTER
+    // ==================================================
+
+    function formatDateTimeIST(value) {
+
+        if (!value) return "—";
+
+        const timestamp = String(value).trim();
+
+        // Backend LocalDateTime values have no timezone suffix.
+        // Treat those values as UTC, based on the Render timestamp checks.
+        const utcTimestamp = /Z$|[+-]\d{2}:\d{2}$/.test(timestamp)
+            ? timestamp
+            : `${timestamp.replace(" ", "T")}Z`;
+
+        const date = new Date(utcTimestamp);
+
+        if (Number.isNaN(date.getTime())) return "—";
+
+        return date.toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+    }
+
+    // ==================================================
     // LOGIN ACTIVITY
     // ==================================================
 
@@ -1948,16 +1979,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const status =
                 String(activity.status || "UNKNOWN").toUpperCase();
 
-            const activityDate = activity.activityTime
-                ? new Date(activity.activityTime).toLocaleString("en-IN", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit"
-                })
-                : "—";
+            // Convert the backend UTC timestamp into Indian Standard Time.
+            const activityDate =
+                formatDateTimeIST(activity.activityTime);
 
             const statusColor =
                 status === "SUCCESS" ? "#15965b" :

@@ -9,10 +9,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface WebsiteVisitRepository
-        extends JpaRepository<WebsiteVisit, Long> {
+public interface WebsiteVisitRepository extends JpaRepository<WebsiteVisit, Long> {
 
-    // Get visitor counts grouped by minute for the graph
     @Query(value = """
             SELECT DATE_FORMAT(visited_at, '%Y-%m-%d %H:%i') AS visitTime,
                    COUNT(*) AS visitsInMinute
@@ -22,15 +20,23 @@ public interface WebsiteVisitRepository
             """, nativeQuery = true)
     List<Object[]> getVisitCountsByMinute();
 
-    // Get total visits for today
+
+    // Count visits for the current Indian calendar day (IST).
+    // Database timestamps are stored/read using UTC.
     @Query(value = """
             SELECT COUNT(*)
             FROM website_visits
-            WHERE DATE(visited_at) = CURRENT_DATE()
+            WHERE visited_at >=
+                  TIMESTAMP(DATE(UTC_TIMESTAMP() + INTERVAL 330 MINUTE))
+                  - INTERVAL 330 MINUTE
+              AND visited_at <
+                  TIMESTAMP(DATE(UTC_TIMESTAMP() + INTERVAL 330 MINUTE))
+                  + INTERVAL 1 DAY
+                  - INTERVAL 330 MINUTE
             """, nativeQuery = true)
     long getTodayVisitCount();
 
-    // Get the 10 most recent website visits
+
     @Query(value = """
             SELECT *
             FROM website_visits

@@ -4,13 +4,17 @@ A role-based Employee Management System built using **Java 21, Spring Boot, MySQ
 
 WorkFolks is designed to simplify employee management through separate dashboards for Admin, Manager and Developer roles. It provides centralized administration, manager-specific employee management, developer self-service functionality, login activity monitoring and public website statistics.
 
+**Live Website:** https://workfolks.onrender.com
+
+**GitHub Repository:** https://github.com/kanojiyaamanarjunprasad/WorkFolks
+
 ---
 
 ## 1. Project Overview
 
 WorkFolks is a web-based Employee Management System that provides different levels of access according to user roles.
 
-The application follows a layered architecture using Spring Boot and MySQL for backend development and database management, with HTML, CSS and JavaScript for the frontend.
+The application follows a layered architecture using Spring Boot and a MySQL-compatible relational database for backend development and database management, with HTML, CSS and JavaScript for the frontend.
 
 ### Main Objectives
 
@@ -73,7 +77,7 @@ The application follows a layered architecture using Spring Boot and MySQL for b
 |---|---|
 | Programming Language | Java 21 |
 | Backend Framework | Spring Boot 4.1.2 |
-| Database | MySQL |
+| Database | MySQL (Local Development), TiDB Cloud Starter (Production) |
 | ORM | Spring Data JPA / Hibernate |
 | Security | Spring Security |
 | Backend API | Spring MVC / REST |
@@ -81,6 +85,8 @@ The application follows a layered architecture using Spring Boot and MySQL for b
 | Template Engine | Thymeleaf |
 | Build Tool | Maven |
 | Version Control | Git and GitHub |
+| Application Hosting | Render |
+| Cloud Database Hosting | TiDB Cloud Starter |
 | Development Environment | Visual Studio Code |
 
 ---
@@ -174,7 +180,7 @@ flowchart TD
     G --> J[Manage Users and Employees]
     H --> K[Manage Assigned Employees]
     I --> L[Access Personal Dashboard]
-    J --> M[(MySQL Database)]
+    J --> M[(Database)]
     K --> M
     L --> M
 ```
@@ -193,7 +199,7 @@ flowchart TD
     D --> I[Create Developer Account]
     E --> J[Add or Update Employee]
     J --> K[Assign Employee to Manager]
-    H --> L[(MySQL Database)]
+    H --> L[(Database)]
     I --> L
     K --> L
 ```
@@ -209,7 +215,7 @@ flowchart TD
     B --> F[Update Employee]
     B --> G[Delete Employee]
     B --> H[My Profile]
-    E --> I[(MySQL Database)]
+    E --> I[(Database)]
     F --> I
     G --> I
     D --> J[Show Only Assigned Employees]
@@ -247,7 +253,7 @@ WorkFolks uses a layered backend architecture.
                        |
                     ENTITY
                        |
-                   MYSQL DB
+                 MYSQL-COMPATIBLE DB
 ```
 
 ### Backend Layers
@@ -265,7 +271,7 @@ WorkFolks uses a layered backend architecture.
 
 1. **Controller Layer:** Receives requests from the frontend and processes API operations.
 2. **Service Layer:** Implements business logic and application operations.
-3. **Repository Layer:** Uses Spring Data JPA to interact with MySQL.
+3. **Repository Layer:** Uses Spring Data JPA to interact with the database.
 4. **Entity Layer:** Defines the database entities.
 5. **DTO Layer:** Transfers structured data between components.
 6. **Configuration Layer:** Handles authentication, security and application initialization.
@@ -367,6 +373,8 @@ WorkFolks/
 │
 ├── .gitattributes
 ├── .gitignore
+├── Dockerfile
+├── .dockerignore
 ├── README.md
 ├── HELP.md
 ├── mvnw
@@ -393,7 +401,10 @@ WorkFolks/
 
 ## 8. Database Configuration
 
-WorkFolks uses MySQL as its relational database.
+WorkFolks uses a MySQL-compatible relational database.
+
+- **Local Development:** MySQL Server
+- **Production:** TiDB Cloud Starter
 
 ### Database Name
 
@@ -403,37 +414,43 @@ employee_management_system
 
 ### Create Database
 
+For local MySQL development:
+
 ```sql
 CREATE DATABASE employee_management_system;
 ```
 
 ### Database Configuration
 
-The application uses the following properties:
+The application uses environment variables for database connectivity.
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/employee_management_system
-spring.datasource.username=root
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/employee_management_system}
+spring.datasource.username=${DB_USERNAME:root}
 spring.datasource.password=${DB_PASSWORD}
 ```
 
 ### Environment Variables
 
-The application uses these environment variables:
+The application uses the following environment variables:
 
 ```text
+DB_URL
+DB_USERNAME
 DB_PASSWORD
 EMS_ADMIN_USERNAME
 EMS_ADMIN_PASSWORD
 EMS_ADMIN_RESET_PASSWORD
 ```
 
-- `DB_PASSWORD`: MySQL database password.
-- `EMS_ADMIN_USERNAME`: Initial Admin username.
-- `EMS_ADMIN_PASSWORD`: Initial Admin password.
-- `EMS_ADMIN_RESET_PASSWORD`: Temporary Admin password reset configuration.
+- `DB_URL`: Database JDBC connection URL.
+- `DB_USERNAME`: Database username.
+- `DB_PASSWORD`: Database password.
+- `EMS_ADMIN_USERNAME`: Optional initial Admin username configuration.
+- `EMS_ADMIN_PASSWORD`: Optional initial Admin password configuration.
+- `EMS_ADMIN_RESET_PASSWORD`: Optional temporary Admin password reset configuration.
 
-**Security Note:** Never commit actual database passwords or administrator credentials to GitHub.
+**Security Note:** Never commit actual database passwords or administrator credentials to GitHub. Configure production credentials through Render environment variables.
 
 ### Hibernate Configuration
 
@@ -492,16 +509,25 @@ Make sure the required tables and schema are also available.
 
 ### Step 4: Configure Environment Variables
 
-Set the required environment variables for database and Admin account configuration.
+Set the required environment variables for database configuration.
+
+For local MySQL development, configure:
+
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+
+The Admin-related environment variables are optional and depend on the application's Admin initialization configuration.
 
 Never share or upload actual passwords.
 
 ### Step 5: Run the Application
 
-Open PowerShell and execute the following commands:
+Open PowerShell inside the cloned project directory and execute:
 
 ```powershell
-cd "C:\Users\Aman\Downloads\employee-management-system\employee-management-system"
+$env:DB_URL = "jdbc:mysql://localhost:3306/employee_management_system"
+$env:DB_USERNAME = "root"
 
 $securePassword = Read-Host "Enter MySQL root password" -AsSecureString
 
@@ -510,7 +536,7 @@ $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $securePassword).Pass
 .\mvnw.cmd spring-boot:run
 ```
 
-**Note:** The above directory is the original local Windows project path. If you clone the repository into a different location, navigate to that cloned project directory before running the Maven Wrapper command.
+**Note:** Replace the database URL and username if your local MySQL configuration is different. Enter your actual database password when prompted.
 
 ### Step 6: Open the Application
 
@@ -590,7 +616,7 @@ Potential future improvements:
 - Advanced reporting and analytics.
 - Payroll management.
 - Automated testing.
-- Cloud deployment.
+- Performance optimization.
 
 ---
 
@@ -603,6 +629,8 @@ Potential future improvements:
 **GitHub:** [kanojiyaamanarjunprasad](https://github.com/kanojiyaamanarjunprasad)
 
 **Repository:** [WorkFolks](https://github.com/kanojiyaamanarjunprasad/WorkFolks)
+
+**Live Website:** [https://workfolks.onrender.com](https://workfolks.onrender.com)
 
 ---
 

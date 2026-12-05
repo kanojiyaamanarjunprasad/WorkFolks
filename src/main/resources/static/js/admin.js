@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // ==================================================
@@ -435,7 +436,6 @@ document.addEventListener("DOMContentLoaded", () => {
             loadManagers();
         }
 
-        // Load login activity whenever the Admin opens this section.
         if (sectionName === "activity") {
             loadLoginActivity();
         }
@@ -506,7 +506,6 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("managerUsers").textContent =
                 data.managerUsers ?? 0;
 
-            // Include new Employee accounts and legacy Developer accounts.
             document.getElementById("developerUsers").textContent =
                 (data.employeeUsers ?? 0) + (data.developerUsers ?? 0);
 
@@ -745,16 +744,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 let choices = [...availableEmployees];
 
-                // Legacy Developer accounts can only be linked
-                // to employees whose designation is Developer.
                 if (currentRole === "DEVELOPER") {
                     choices = choices.filter(employee =>
                         String(employee.role || "").toLowerCase() === "developer"
                     );
                 }
 
-                // Add the currently linked employee because
-                // linked employees are excluded from available employees.
                 if (
                     user.employeeId &&
                     !choices.some(item =>
@@ -940,7 +935,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
                 }
 
-                // Keep the currently linked employee available.
                 if (
                     user.employeeId &&
                     !choices.some(item =>
@@ -1228,7 +1222,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const roleSelect = document.getElementById("newRole");
     const createUserForm = document.getElementById("createUserForm");
 
-    // Ensure the account creation dropdown uses the new account types.
     roleSelect.innerHTML = `
         <option value="">Select Account Type</option>
         <option value="MANAGER">Manager</option>
@@ -1887,11 +1880,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const timestamp = String(value).trim();
 
-        // Backend LocalDateTime values have no timezone suffix.
-        // Treat those values as UTC, based on the Render timestamp checks.
-        const utcTimestamp = /Z$|[+-]\d{2}:\d{2}$/.test(timestamp)
+        /*
+         * New backend LocalDateTime values are generated in UTC.
+         * The API does not include a timezone, so append Z.
+         * Then display the resulting instant in Indian Standard Time.
+         */
+        const utcTimestamp = timestamp.endsWith("Z")
             ? timestamp
-            : `${timestamp.replace(" ", "T")}Z`;
+            : timestamp.replace(" ", "T") + "Z";
 
         const date = new Date(utcTimestamp);
 
@@ -1979,7 +1975,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const status =
                 String(activity.status || "UNKNOWN").toUpperCase();
 
-            // Convert the backend UTC timestamp into Indian Standard Time.
             const activityDate =
                 formatDateTimeIST(activity.activityTime);
 

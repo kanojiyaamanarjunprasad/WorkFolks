@@ -11,18 +11,30 @@ import java.util.List;
 @Repository
 public interface WebsiteVisitRepository extends JpaRepository<WebsiteVisit, Long> {
 
+    // ==================================================
+    // GET VISITOR COUNTS BY MINUTE (IST)
+    // ==================================================
+
     @Query(value = """
-            SELECT DATE_FORMAT(visited_at, '%Y-%m-%d %H:%i') AS visitTime,
+            SELECT DATE_FORMAT(
+                       visited_at + INTERVAL 330 MINUTE,
+                       '%Y-%m-%d %H:%i'
+                   ) AS visitTime,
                    COUNT(*) AS visitsInMinute
             FROM website_visits
-            GROUP BY DATE_FORMAT(visited_at, '%Y-%m-%d %H:%i')
+            GROUP BY DATE_FORMAT(
+                         visited_at + INTERVAL 330 MINUTE,
+                         '%Y-%m-%d %H:%i'
+                     )
             ORDER BY visitTime
             """, nativeQuery = true)
     List<Object[]> getVisitCountsByMinute();
 
 
-    // Count visits for the current Indian calendar day (IST).
-    // Database timestamps are stored/read using UTC.
+    // ==================================================
+    // GET TODAY'S VISITS (INDIAN STANDARD TIME)
+    // ==================================================
+
     @Query(value = """
             SELECT COUNT(*)
             FROM website_visits
@@ -37,6 +49,10 @@ public interface WebsiteVisitRepository extends JpaRepository<WebsiteVisit, Long
     long getTodayVisitCount();
 
 
+    // ==================================================
+    // GET 10 MOST RECENT WEBSITE VISITS
+    // ==================================================
+
     @Query(value = """
             SELECT *
             FROM website_visits
@@ -44,4 +60,5 @@ public interface WebsiteVisitRepository extends JpaRepository<WebsiteVisit, Long
             LIMIT 10
             """, nativeQuery = true)
     List<WebsiteVisit> getRecentVisits();
+
 }

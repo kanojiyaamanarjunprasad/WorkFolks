@@ -1,6 +1,10 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Public homepage elements
+    // ==================================================
+    // PUBLIC HOMEPAGE ELEMENTS
+    // ==================================================
+
     const totalEmployeesElement = document.getElementById("totalEmployees");
     const totalDevelopersElement = document.getElementById("totalDevelopers");
     const totalManagersElement = document.getElementById("totalManagers");
@@ -14,34 +18,85 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let visitorChart = null;
 
-    // Update footer year
+    // ==================================================
+    // UPDATE FOOTER YEAR
+    // ==================================================
+
     if (currentYearElement) {
         currentYearElement.textContent = new Date().getFullYear();
     }
 
-    // Format date and time
-    function formatDateTime(dateValue) {
-        if (!dateValue) return "Not available";
+    // ==================================================
+    // FORMAT TIMESTAMP AS INDIAN STANDARD TIME
+    // ==================================================
 
-        const date = new Date(dateValue);
+    function formatDateTimeIST(dateValue) {
+
+        if (!dateValue) {
+            return "Not available";
+        }
+
+        const timestamp = String(dateValue).trim();
+        const normalizedTimestamp = timestamp.replace(" ", "T");
+
+        /*
+         * Localhost API returns timezone-less timestamps
+         * representing Indian Standard Time.
+         *
+         * Interpret these values using +05:30.
+         *
+         * If the timestamp already contains Z or an
+         * explicit timezone offset, preserve it.
+         */
+
+        const hasTimezone =
+            /Z$|[+-]\d{2}:\d{2}$|[+-]\d{4}$/.test(normalizedTimestamp);
+
+        const date = new Date(
+            hasTimezone
+                ? normalizedTimestamp
+                : `${normalizedTimestamp}+05:30`
+        );
 
         if (Number.isNaN(date.getTime())) {
             return "Not available";
         }
 
         return date.toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
             day: "2-digit",
             month: "short",
             year: "numeric",
             hour: "2-digit",
             minute: "2-digit",
+            second: "2-digit",
             hour12: true
         });
     }
 
-    // Load public employee statistics
+    // ==================================================
+    // FORMAT CURRENT TIME IN IST
+    // ==================================================
+
+    function getCurrentTimeIST() {
+
+        return new Date().toLocaleTimeString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        });
+    }
+
+    // ==================================================
+    // LOAD PUBLIC EMPLOYEE STATISTICS
+    // ==================================================
+
     async function loadEmployeeStatistics() {
+
         try {
+
             const response = await fetch("/api/public/statistics");
 
             if (!response.ok) {
@@ -68,13 +123,19 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (error) {
+
             console.error("Employee statistics error:", error);
         }
     }
 
-    // Load total website visits
+    // ==================================================
+    // LOAD TOTAL WEBSITE VISITS
+    // ==================================================
+
     async function loadTotalVisits() {
+
         try {
+
             const response = await fetch("/api/visitors/total");
 
             if (!response.ok) {
@@ -89,13 +150,19 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (error) {
+
             console.error("Total visits error:", error);
         }
     }
 
-    // Load today's website visits
+    // ==================================================
+    // LOAD TODAY'S WEBSITE VISITS
+    // ==================================================
+
     async function loadTodayVisits() {
+
         try {
+
             const response = await fetch("/api/visitors/today");
 
             if (!response.ok) {
@@ -110,15 +177,21 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (error) {
+
             console.error("Today's visits error:", error);
         }
     }
 
-    // Load visitor history
+    // ==================================================
+    // LOAD VISITOR HISTORY
+    // ==================================================
+
     async function loadVisitorHistory() {
+
         if (!visitorHistoryBody) return;
 
         try {
+
             const response = await fetch("/api/visitors/recent");
 
             if (!response.ok) {
@@ -130,6 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
             visitorHistoryBody.replaceChildren();
 
             if (!Array.isArray(visits) || visits.length === 0) {
+
                 const row = document.createElement("tr");
                 const cell = document.createElement("td");
 
@@ -138,18 +212,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 row.appendChild(cell);
                 visitorHistoryBody.appendChild(row);
+
                 return;
             }
 
             visits.forEach((visit, index) => {
+
                 const row = document.createElement("tr");
 
                 const numberCell = document.createElement("td");
                 numberCell.textContent = index + 1;
 
                 const dateCell = document.createElement("td");
+
+                // Display visitor timestamp in IST.
                 dateCell.textContent =
-                    formatDateTime(visit.visitedAt);
+                    formatDateTimeIST(visit.visitedAt);
 
                 row.appendChild(numberCell);
                 row.appendChild(dateCell);
@@ -158,17 +236,23 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         } catch (error) {
+
             console.error("Visitor history error:", error);
         }
     }
 
-    // Load visitor graph data
+    // ==================================================
+    // LOAD VISITOR GRAPH DATA
+    // ==================================================
+
     async function loadVisitorChart() {
+
         const canvas = document.getElementById("visitorChart");
 
         if (!canvas) return;
 
         try {
+
             const response = await fetch("/api/visitors/statistics");
 
             if (!response.ok) {
@@ -179,8 +263,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!Array.isArray(statistics)) return;
 
+            // Convert chart timestamps into IST.
             const labels = statistics.map(item =>
-                formatDateTime(item.time)
+                formatDateTimeIST(item.time)
             );
 
             const visitCounts = statistics.map(item =>
@@ -188,7 +273,9 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             if (typeof Chart === "undefined") {
+
                 console.error("Chart.js is not loaded.");
+
                 return;
             }
 
@@ -197,46 +284,63 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             visitorChart = new Chart(canvas, {
+
                 type: "line",
 
                 data: {
+
                     labels: labels,
 
                     datasets: [{
+
                         label: "Total Website Visits",
+
                         data: visitCounts,
+
                         borderWidth: 3,
+
                         tension: 0.35,
+
                         fill: true,
+
                         pointRadius: 4,
+
                         pointHoverRadius: 6
                     }]
                 },
 
                 options: {
+
                     responsive: true,
+
                     maintainAspectRatio: false,
 
                     plugins: {
+
                         legend: {
                             display: true
                         }
                     },
 
                     scales: {
+
                         x: {
+
                             title: {
                                 display: true,
-                                text: "Visit Date and Time"
+                                text: "Visit Date and Time (IST)"
                             }
                         },
 
                         y: {
+
                             beginAtZero: true,
+
                             title: {
                                 display: true,
                                 text: "Cumulative Visits"
                             },
+
                             ticks: {
                                 precision: 0
                             }
@@ -246,30 +350,48 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         } catch (error) {
+
             console.error("Visitor chart error:", error);
         }
     }
 
-    // Refresh public homepage information
+    // ==================================================
+    // REFRESH PUBLIC HOMEPAGE INFORMATION
+    // ==================================================
+
     async function refreshPublicData() {
+
         await Promise.all([
+
             loadEmployeeStatistics(),
+
             loadTotalVisits(),
+
             loadTodayVisits(),
+
             loadVisitorHistory(),
+
             loadVisitorChart()
+
         ]);
 
         if (visitorUpdateTime) {
+
             visitorUpdateTime.textContent =
-                "Last updated: " + new Date().toLocaleTimeString("en-IN");
+                "Last updated: " + getCurrentTimeIST();
         }
     }
 
-    // Record one visit when the public homepage loads
+    // ==================================================
+    // RECORD ONE WEBSITE VISIT
+    // ==================================================
+
     async function recordWebsiteVisit() {
+
         try {
+
             const response = await fetch("/api/visitors/track", {
+
                 method: "POST"
             });
 
@@ -278,20 +400,31 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (error) {
+
             console.error("Visitor tracking error:", error);
         }
     }
 
-    // Start homepage
+    // ==================================================
+    // INITIALIZE HOMEPAGE
+    // ==================================================
+
     async function initializeHomepage() {
+
         await recordWebsiteVisit();
+
         await refreshPublicData();
     }
 
     initializeHomepage();
 
-    // Refresh displayed statistics without recording another visit
+    // ==================================================
+    // AUTOMATIC DATA REFRESH
+    // ==================================================
+
+    // Refresh displayed statistics every 30 seconds.
+    // This does not record another website visit.
+
     setInterval(refreshPublicData, 30000);
 
 });
-

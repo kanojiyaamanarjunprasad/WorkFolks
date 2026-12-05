@@ -3,6 +3,7 @@ package com.aman.employeemanagementsystem.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 
 @Entity
 @Table(name = "login_activity")
@@ -39,7 +40,8 @@ public class LoginActivity {
     @PrePersist
     protected void onCreate() {
         if (activityTime == null) {
-            activityTime = LocalDateTime.now();
+            // Store new login activity timestamps in UTC.
+            activityTime = LocalDateTime.now(ZoneOffset.UTC);
         }
     }
 

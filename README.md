@@ -585,7 +585,7 @@ The application has undergone manual functional testing.
 
 ### Developer Dashboard
 
-Developer login testing has passed. Remaining Developer Dashboard testing is in progress.
+Developer login testing has passed. 
 
 ---
 

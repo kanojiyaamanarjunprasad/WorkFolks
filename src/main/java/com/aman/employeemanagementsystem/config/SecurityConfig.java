@@ -1,4 +1,3 @@
-
 package com.aman.employeemanagementsystem.config;
 
 import com.aman.employeemanagementsystem.entity.AppUser;
@@ -95,6 +94,8 @@ public class SecurityConfig {
                     "/",
                     "/index.html",
                     "/login",
+                    "/health",
+                    "/health/**",
                     "/css/**",
                     "/js/**",
                     "/images/**",
